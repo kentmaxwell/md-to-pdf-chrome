@@ -1,4 +1,4 @@
-const { chromium } = require("playwright");
+const { chromium } = require("playwright-core");
 const { execFileSync } = require("child_process");
 const path = require("path");
 const fs = require("fs");

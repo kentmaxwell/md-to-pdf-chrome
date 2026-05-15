@@ -1,0 +1,10 @@
+{
+  "name": "md-to-pdf-chrome",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Markdown to PDF renderer using Pandoc and headless Chromium",
+  "main": "render.js",
+  "dependencies": {
+    "playwright-core": "1.56.0"
+  }
+}
