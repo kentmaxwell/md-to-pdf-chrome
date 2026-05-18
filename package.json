@@ -5,6 +5,7 @@
   "description": "Markdown to PDF renderer using Pandoc and headless Chromium",
   "main": "render.js",
   "dependencies": {
+    "mermaid": "11.4.1",
     "playwright-core": "1.56.0"
   }
 }

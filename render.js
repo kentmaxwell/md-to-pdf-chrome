@@ -67,6 +67,42 @@ async function main() {
       });
     });
 
+    const mermaidCount = await page.evaluate(() => {
+      const blocks = document.querySelectorAll(
+        'pre.mermaid, pre.language-mermaid, pre > code.language-mermaid, pre > code.mermaid'
+      );
+      let count = 0;
+      blocks.forEach((node) => {
+        const pre = node.tagName === "PRE" ? node : node.parentElement;
+        if (!pre || pre.dataset.mermaidProcessed) return;
+        pre.dataset.mermaidProcessed = "1";
+        const div = document.createElement("div");
+        div.className = "mermaid";
+        div.textContent = pre.textContent;
+        pre.replaceWith(div);
+        count += 1;
+      });
+      return count;
+    });
+
+    if (mermaidCount > 0) {
+      await page.addScriptTag({
+        path: require.resolve("mermaid/dist/mermaid.min.js")
+      });
+      await page.evaluate(async () => {
+        // eslint-disable-next-line no-undef
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: "default",
+          fontSize: 12,
+          flowchart: { useMaxWidth: true, htmlLabels: true },
+          sequence: { useMaxWidth: true }
+        });
+        // eslint-disable-next-line no-undef
+        await mermaid.run({ querySelector: ".mermaid" });
+      });
+    }
+
     await page.pdf({
       path: outputAbs,
       printBackground: true,
